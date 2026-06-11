@@ -1,0 +1,79 @@
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.js
+
+# --- Build output / frontend ---
+dist/
+dist-ssr/
+build/
+*.local
+
+# --- Vite / cache ---
+.vite/
+node_modules/.vite/
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Testy / coverage ---
+coverage/
+*.lcov
+.nyc_output/
+
+# --- TypeScript ---
+*.tsbuildinfo
+
+# --- ESLint cache ---
+.eslintcache
+
+# --- Lokalne bazy SQLite (dev) ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Edytory / IDE ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- System ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Env / sekrety ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code local ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Tauri: artefakty Rust + instalatory ---
+src-tauri/target/
+src-tauri/gen/
+src-tauri/WixTools/
+*.app
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.msi
+*.msi.zip
+*.nsis.zip
+*.exe
