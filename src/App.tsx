@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BalanceSummary } from "./components/BalanceSummary";
+import { CategoryBreakdown } from "./components/CategoryBreakdown";
+import { MonthPicker } from "./components/MonthPicker";
 import { TransactionForm, type SubmitPayload } from "./components/TransactionForm";
 import { TransactionList } from "./components/TransactionList";
 import {
@@ -9,11 +11,19 @@ import {
   updateTransaction,
 } from "./db/transactions";
 import type { Transaction } from "./db/schema";
+import { currentYearMonth, filterByMonth, type YearMonth } from "./lib/filters";
 
 export default function App() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [editing, setEditing] = useState<Transaction | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<YearMonth>(currentYearMonth);
+
+  const now = useMemo(() => currentYearMonth(), []);
+  const filtered = useMemo(
+    () => filterByMonth(transactions, selectedMonth),
+    [transactions, selectedMonth],
+  );
 
   const refresh = useCallback(async () => {
     try {
@@ -68,8 +78,16 @@ export default function App() {
         </div>
       )}
 
+      <div className="mb-4">
+        <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
+      </div>
+
+      <div className="mb-4">
+        <BalanceSummary transactions={filtered} />
+      </div>
+
       <div className="mb-6">
-        <BalanceSummary transactions={transactions} />
+        <CategoryBreakdown transactions={filtered} />
       </div>
 
       <div className="mb-6">
@@ -81,7 +99,7 @@ export default function App() {
       </div>
 
       <TransactionList
-        transactions={transactions}
+        transactions={filtered}
         onEdit={setEditing}
         onDelete={handleDelete}
       />
