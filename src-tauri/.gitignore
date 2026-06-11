@@ -1,0 +1,5 @@
+# Artefakty kompilacji Rust
+/target/
+
+# Pliki generowane przez Tauri
+/gen/schemas/
