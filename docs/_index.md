@@ -2,7 +2,7 @@
 type: project
 project: budgie
 status: active
-updated: 2026-06-10
+updated: 2026-06-11
 ---
 
 # 🧠 budgie
@@ -19,3 +19,5 @@ updated: 2026-06-10
 
 ## Status
 <!-- aktualizuj przy kamieniach milowych -->
+- 2026-06-11 — MVP ukończony: wszystkie kryteria plan.md spełnione; dodano filtrowanie po miesiącu i zestawienie kategorii
+- 2026-06-11 — Sidebar zwijany ukończony: nawigacja między widokami, smooth animacja, tooltopy na ikonach, lucide-react

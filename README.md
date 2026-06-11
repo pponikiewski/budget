@@ -7,6 +7,9 @@
 - Dodawanie, edycja i usuwanie wpisów (przychód / wydatek, kwota, kategoria, data, opis)
 - Bilans na żywo: suma przychodów, wydatków i saldo
 - Lokalne, trwałe dane (SQLite) — działa offline, bez konta
+- Filtrowanie po miesiącu z nawigacją (MonthPicker)
+- Zestawienie wydatków według kategorii (CategoryBreakdown)
+- Zwijany sidebar z nawigacją między widokami (Transakcje, Kategorie, Statystyki)
 
 ## Tech Stack
 

@@ -62,6 +62,7 @@ desktop.ini
 
 # --- Claude Code local ---
 .claude/settings.local.json
+.claude/settings.json.proposed
 CLAUDE.local.md
 
 # --- Tauri: artefakty Rust + instalatory ---

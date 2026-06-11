@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BalanceSummary } from "./components/BalanceSummary";
 import { CategoryBreakdown } from "./components/CategoryBreakdown";
 import { MonthPicker } from "./components/MonthPicker";
+import { Sidebar, type Page } from "./components/Sidebar";
 import { TransactionForm, type SubmitPayload } from "./components/TransactionForm";
 import { TransactionList } from "./components/TransactionList";
 import {
@@ -18,6 +19,8 @@ export default function App() {
   const [editing, setEditing] = useState<Transaction | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<YearMonth>(currentYearMonth);
+  const [activePage, setActivePage] = useState<Page>("transactions");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const now = useMemo(() => currentYearMonth(), []);
   const filtered = useMemo(
@@ -66,43 +69,63 @@ export default function App() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl bg-slate-50 px-4 py-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">budgie</h1>
-        <p className="text-sm text-slate-500">Twój domowy budżet</p>
-      </header>
-
-      {error && (
-        <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
-
-      <div className="mb-4">
-        <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
-      </div>
-
-      <div className="mb-4">
-        <BalanceSummary transactions={filtered} />
-      </div>
-
-      <div className="mb-6">
-        <CategoryBreakdown transactions={filtered} />
-      </div>
-
-      <div className="mb-6">
-        <TransactionForm
-          onSubmit={handleSubmit}
-          editing={editing}
-          onCancelEdit={() => setEditing(null)}
-        />
-      </div>
-
-      <TransactionList
-        transactions={filtered}
-        onEdit={setEditing}
-        onDelete={handleDelete}
+    <div className="flex h-screen bg-slate-50">
+      <Sidebar
+        activePage={activePage}
+        collapsed={sidebarCollapsed}
+        onNavigate={setActivePage}
+        onToggle={() => setSidebarCollapsed((c) => !c)}
       />
-    </main>
+
+      <main className="flex-1 overflow-y-auto py-8">
+        {error && (
+          <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700">
+            {error}
+          </div>
+        )}
+
+        {activePage === "transactions" && (
+          <>
+            <div className="mb-4">
+              <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
+            </div>
+            <div className="mb-4">
+              <BalanceSummary transactions={filtered} />
+            </div>
+            <div className="mb-6">
+              <CategoryBreakdown transactions={filtered} />
+            </div>
+            <div className="mb-6">
+              <TransactionForm
+                onSubmit={handleSubmit}
+                editing={editing}
+                onCancelEdit={() => setEditing(null)}
+              />
+            </div>
+            <TransactionList
+              transactions={filtered}
+              onEdit={setEditing}
+              onDelete={handleDelete}
+            />
+          </>
+        )}
+
+        {activePage === "categories" && (
+          <>
+            <h2 className="mb-4 text-xl font-semibold text-slate-800">Kategorie</h2>
+            <div className="mb-4">
+              <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
+            </div>
+            <CategoryBreakdown transactions={filtered} />
+          </>
+        )}
+
+        {activePage === "stats" && (
+          <div className="flex h-64 items-center justify-center rounded-xl border border-slate-200 bg-white">
+            <p className="text-slate-400">Wkrótce...</p>
+          </div>
+        )}
+      </main>
+    </div>
   );
 }
