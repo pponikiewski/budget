@@ -1,9 +1,9 @@
-import { BarChart2, ChevronLeft, List, TrendingUp } from "lucide-react";
-import { useRef, useState } from "react";
+import { BarChart2, ChevronLeft, ClipboardList, Plus, TrendingUp } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../lib/utils";
 
-export type Page = "transactions" | "categories" | "stats";
+export type Page = "add" | "history" | "categories" | "stats";
 
 interface NavItem {
   id: Page;
@@ -12,7 +12,8 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "transactions", label: "Transakcje", icon: <List size={20} /> },
+  { id: "add", label: "Dodaj wydatek", icon: <Plus size={20} /> },
+  { id: "history", label: "Moje wydatki", icon: <ClipboardList size={20} /> },
   { id: "categories", label: "Kategorie", icon: <BarChart2 size={20} /> },
   { id: "stats", label: "Statystyki", icon: <TrendingUp size={20} /> },
 ];
@@ -41,7 +42,7 @@ function NavButton({ item, active, collapsed, onNavigate }: NavButtonProps) {
         }}
         onMouseLeave={() => setTooltipY(null)}
         className={cn(
-          "mx-2 flex items-center rounded-md py-2 text-sm font-medium transition-colors duration-150",
+          "mx-2 flex items-center rounded-md py-2 pr-2 text-sm font-medium transition-colors duration-150",
           active
             ? "bg-slate-100 text-slate-900"
             : "text-slate-500 hover:bg-slate-50 hover:text-slate-800",
@@ -83,13 +84,26 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activePage, collapsed, onNavigate, onToggle }: SidebarProps) {
+  const asideRef = useRef<HTMLElement>(null);
+  const [expandedWidth, setExpandedWidth] = useState(200);
+
+  useLayoutEffect(() => {
+    const el = asideRef.current;
+    if (!el) return;
+    const prev = el.style.width;
+    el.style.width = "fit-content";
+    setExpandedWidth(el.scrollWidth);
+    el.style.width = prev;
+  }, []);
+
   return (
     <aside
-      className={cn(
-        "flex h-screen flex-shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white",
-        collapsed ? "w-14" : "w-36",
-      )}
-      style={{ transition: "width 300ms ease-in-out" }}
+      ref={asideRef}
+      className="flex h-screen flex-shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white"
+      style={{
+        width: collapsed ? "56px" : `${expandedWidth}px`,
+        transition: "width 300ms ease-in-out",
+      }}
     >
       <button
         onClick={onToggle}

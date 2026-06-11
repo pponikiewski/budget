@@ -8,3 +8,4 @@
 - 2026-06-10 | docs: add project README, CLAUDE.md and working docs | project documentation aligned to Tauri architecture
 - 2026-06-10 | chore: add Claude Code project config | .claude/settings.json and .gitignore for Claude artifacts
 - 2026-06-11 | feat: add month picker and category breakdown components; enhance app with filtering and summary features | MonthPicker navigation, CategoryBreakdown aggregation, month-based filtering in main app
+- 2026-06-11 | feat: add collapsible sidebar with view navigation | zwijany sidebar z animacją, tooltipami i nawigacją między widokami przez lucide-react

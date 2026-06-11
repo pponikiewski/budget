@@ -19,7 +19,7 @@ export default function App() {
   const [editing, setEditing] = useState<Transaction | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<YearMonth>(currentYearMonth);
-  const [activePage, setActivePage] = useState<Page>("transactions");
+  const [activePage, setActivePage] = useState<Page>("add");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const now = useMemo(() => currentYearMonth(), []);
@@ -58,6 +58,11 @@ export default function App() {
     }
   }
 
+  function handleEdit(transaction: Transaction) {
+    setEditing(transaction);
+    setActivePage("add");
+  }
+
   async function handleDelete(id: number) {
     try {
       if (editing?.id === id) setEditing(null);
@@ -84,39 +89,42 @@ export default function App() {
           </div>
         )}
 
-        {activePage === "transactions" && (
+        {activePage === "add" && (
+          <div className="mx-auto max-w-lg px-4">
+            <TransactionForm
+              onSubmit={handleSubmit}
+              editing={editing}
+              onCancelEdit={() => setEditing(null)}
+            />
+          </div>
+        )}
+
+        {activePage === "history" && (
           <>
-            <div className="mb-4">
+            <div className="mb-4 px-4">
               <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
             </div>
-            <div className="mb-4">
+            <div className="mb-4 px-4">
               <BalanceSummary transactions={filtered} />
             </div>
-            <div className="mb-6">
-              <CategoryBreakdown transactions={filtered} />
-            </div>
-            <div className="mb-6">
-              <TransactionForm
-                onSubmit={handleSubmit}
-                editing={editing}
-                onCancelEdit={() => setEditing(null)}
+            <div className="px-4">
+              <TransactionList
+                transactions={filtered}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
               />
             </div>
-            <TransactionList
-              transactions={filtered}
-              onEdit={setEditing}
-              onDelete={handleDelete}
-            />
           </>
         )}
 
         {activePage === "categories" && (
           <>
-            <h2 className="mb-4 text-xl font-semibold text-slate-800">Kategorie</h2>
-            <div className="mb-4">
+            <div className="mb-4 px-4">
               <MonthPicker value={selectedMonth} onChange={setSelectedMonth} max={now} />
             </div>
-            <CategoryBreakdown transactions={filtered} />
+            <div className="px-4">
+              <CategoryBreakdown transactions={filtered} />
+            </div>
           </>
         )}
 

@@ -9,7 +9,7 @@
 - Lokalne, trwałe dane (SQLite) — działa offline, bez konta
 - Filtrowanie po miesiącu z nawigacją (MonthPicker)
 - Zestawienie wydatków według kategorii (CategoryBreakdown)
-- Zwijany sidebar z nawigacją między widokami (Transakcje, Kategorie, Statystyki)
+- Zwijany sidebar z nawigacją: Dodaj wydatek (formularz), Moje wydatki (historia), Kategorie, Statystyki
 
 ## Tech Stack
 

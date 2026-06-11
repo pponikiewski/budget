@@ -1,27 +1,32 @@
 STATUS: COMPLETED 2026-06-11
 
-# Spec: Sidebar nawigacyjny (zwijany)
+# Spec: Uproszczony ekran główny — tylko formularz wydatków
 
 ## Assumptions
-- Sidebar zwijany: collapsed (~56px, ikony), expanded (~220px, ikony + labelki)
-- Ikony: lucide-react
-- Stan `collapsed` trzymany w App.tsx state
-- Widoki: Transakcje, Kategorie, Statystyki (placeholder)
-- Routing: `activePage` state w App.tsx, bez React Router
+
+1. Ekran główny (`add`) pokazuje **wyłącznie** `TransactionForm` — bez `BalanceSummary`, `CategoryBreakdown`, `MonthPicker`
+2. Nowy widok `history` ("Moje wydatki") zawiera: `MonthPicker` + `BalanceSummary` + `TransactionList`
+3. Sidebar pozostaje; dodajemy 4. pozycję nawigacji: Dodaj wydatek / Moje wydatki / Kategorie / Statystyki
+4. Edytowanie transakcji: kliknięcie "Edytuj" w liście przełącza do widoku `add` z załadowanym formularzem
+5. Po zapisaniu/anulowaniu edycji użytkownik zostaje na widoku `add`
+6. `CategoryBreakdown` zostaje w widoku `categories` (z `MonthPicker`)
 
 ## Success criteria
-- [x] `pnpm run typecheck` przechodzi
-- [x] `pnpm run test` przechodzi bez regresji
-- [x] Sidebar expanded (domyślnie): ikona + label, szerokość ~144px
-- [x] Sidebar collapsed: tylko ikony, szerokość ~56px, bez labelek
-- [x] Przycisk toggle chowa/odkrywa sidebar
-- [x] Aktywny widok ma wyraźny visual state w sidebarze (w obu trybach)
-- [x] Przełączanie widoków działa w obu stanach sidebara
-- [x] Widok "Transakcje" = pełna funkcjonalność jak teraz
-- [x] Widok "Kategorie" = CategoryBreakdown
-- [x] Widok "Statystyki" = placeholder "Wkrótce..."
-- [x] Brak regresu CRUD transakcji
+
+- [x] `pnpm run typecheck` przechodzi bez błędów
+- [x] `pnpm run test` przechodzi bez błędów
+- [x] Widok domyślny (`add`) wyświetla **tylko** formularz — brak `MonthPicker`, `BalanceSummary`, `CategoryBreakdown`, `TransactionList`
+- [x] Sidebar ma 4 pozycje: "Dodaj wydatek", "Moje wydatki", "Kategorie", "Statystyki"
+- [x] Widok "Moje wydatki" wyświetla `MonthPicker` + `BalanceSummary` + `TransactionList`
+- [x] Kliknięcie "Edytuj" w liście przełącza do widoku `add` z wypełnionym formularzem
 
 ## Scope
-- `src/App.tsx` — modyfikacja
-- `src/components/Sidebar.tsx` — nowy plik
+
+- `src/App.tsx` — przebudowa routingu widoków, obsługa edit→navigate
+- `src/components/Sidebar.tsx` — nowy typ `Page`, nowe pozycje nav
+
+Wszystko poza tą listą pozostaje bez zmian.
+
+## Simplest approach
+
+Zmieniamy typ `Page` w `Sidebar.tsx` z 3 na 4 wartości (dodajemy `"history"`), aktualizujemy `NAV_ITEMS`, a w `App.tsx` rozdzielamy obecny widok `"transactions"` na dwa: `"add"` (sam formularz) i `"history"` (lista z filtrowaniem). Funkcja `handleEdit` dodatkowo wywołuje `setActivePage("add")`. Odrzucono wariant z osobnym komponentem strony — to tylko reorganizacja JSX w `App.tsx`, żadna nowa abstrakcja nie jest potrzebna.
